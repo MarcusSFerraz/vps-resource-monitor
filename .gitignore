@@ -1,0 +1,36 @@
+# ── Segredos e configuração local ──────────────────────────────────────────────
+# O .env.example DEVE ser commitado (é um template sem valores reais).
+# Qualquer arquivo .env com valores reais não deve entrar no repositório.
+.env
+.env.*
+!.env.example
+
+# ── Binários compilados ─────────────────────────────────────────────────────────
+# O binário gerado pelo `go build` não vai no repositório.
+# Distribuição é feita via releases ou build direto na VPS.
+vps-monitor
+vps-monitor.exe
+*.exe
+
+# ── Artefatos de build e teste do Go ───────────────────────────────────────────
+*.test
+*.out
+coverage.out
+coverage.html
+__debug_bin*
+
+# ── Dependências locais (se usar go vendor) ─────────────────────────────────────
+vendor/
+
+# ── IDEs e editores ─────────────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ── Sistema operacional ─────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Logs ────────────────────────────────────────────────────────────────────────
+*.log

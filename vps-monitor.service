@@ -1,0 +1,15 @@
+[Unit]
+Description=VPS Resource Monitor
+After=network.target docker.service
+Wants=docker.service
+
+[Service]
+EnvironmentFile=/etc/vps-monitor.env
+ExecStart=/usr/local/bin/vps-monitor
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
