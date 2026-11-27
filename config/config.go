@@ -44,7 +44,7 @@ func Load() (*Config, error) {
 
 	triggerPort := os.Getenv("MONITOR_TRIGGER_PORT")
 	if triggerPort == "" {
-		triggerPort = "8080"
+		triggerPort = "9191"
 	}
 
 	return &Config{

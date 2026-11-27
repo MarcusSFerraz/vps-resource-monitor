@@ -71,7 +71,7 @@ A VPS não recebe carga do mobile diretamente em modo normal. Apenas o trigger H
 | MONITOR_TOKEN        | Sim         | —      | Bearer token de autenticação                           |
 | MONITOR_INSTANCE_ID  | Sim         | —      | UUID fixo que identifica esta VPS                      |
 | MONITOR_INTERVAL     | Não         | `30m`  | Intervalo de coleta. Exemplos: `5m`, `1h`, `30m`      |
-| MONITOR_TRIGGER_PORT | Não         | `8080` | Porta do servidor de trigger. `0` para desativar       |
+| MONITOR_TRIGGER_PORT | Não         | `9191` | Porta do servidor de trigger. `0` para desativar       |
 
 ---
 
@@ -202,7 +202,7 @@ journalctl -u vps-monitor -f
 ### Testar trigger manualmente
 
 ```bash
-curl -X POST http://localhost:8080/trigger \
+curl -X POST http://localhost:9191/trigger \
   -H "Authorization: Bearer seu-token-aqui"
 # resposta: {"status":"collecting"}
 ```
@@ -214,7 +214,7 @@ curl -X POST http://localhost:8080/trigger \
 Para o trigger externo funcionar, exponha a porta do monitor no EasyPanel:
 
 1. Abra o serviço do monitor no EasyPanel
-2. Em **Ports**, adicione: `8080:8080` (interna:externa)
-3. Certifique-se de que o firewall da VPS permite a porta `8080` (ou a porta configurada)
+2. Em **Ports**, adicione: `9191:9191` (ou a porta definida em `MONITOR_TRIGGER_PORT`)
+3. Certifique-se de que o firewall da VPS permite a porta configurada (ou use um domínio HTTPS pelo EasyPanel)
 
 O Docker socket é montado automaticamente quando o container tem acesso a `/var/run/docker.sock`. Configure no EasyPanel em **Volumes**: `/var/run/docker.sock:/var/run/docker.sock`.

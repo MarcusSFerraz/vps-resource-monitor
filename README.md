@@ -57,7 +57,7 @@ MONITOR_ENDPOINT=https://seu-endpoint.com/metrics
 MONITOR_TOKEN=seu-token-secreto-aqui
 MONITOR_INSTANCE_ID=uuid-unico-desta-vps
 MONITOR_INTERVAL=30m
-MONITOR_TRIGGER_PORT=8080
+MONITOR_TRIGGER_PORT=9191
 ```
 
 > Para gerar um UUID: `uuidgen` no terminal da VPS.
@@ -93,7 +93,7 @@ sudo journalctl -u vps-monitor -f
 | `MONITOR_TOKEN`      | Sim         | —      | Bearer token de autenticação                           |
 | `MONITOR_INSTANCE_ID`| Sim         | —      | UUID fixo que identifica esta VPS                      |
 | `MONITOR_INTERVAL`   | Não         | `30m`  | Intervalo de coleta. Exemplos: `5m`, `1h`, `30s`      |
-| `MONITOR_TRIGGER_PORT`| Não        | `8080` | Porta do servidor de trigger. `0` para desativar       |
+| `MONITOR_TRIGGER_PORT`| Não        | `9191` | Porta do servidor de trigger. `0` para desativar       |
 
 ---
 
@@ -106,9 +106,9 @@ Se o monitor rodar como container no EasyPanel, configure:
 /var/run/docker.sock  →  /var/run/docker.sock
 ```
 
-**Ports** — para o endpoint de trigger:
+**Ports** — para o endpoint de trigger (use a mesma porta configurada em `MONITOR_TRIGGER_PORT`):
 ```
-8080  →  8080
+9191  →  9191
 ```
 
 **Environment** — adicione as variáveis do `.env.example` na interface do EasyPanel.
@@ -121,14 +121,14 @@ O monitor expõe um servidor HTTP local para forçar uma coleta sem esperar o in
 
 ```bash
 # Forçar coleta imediata
-curl -X POST http://localhost:8080/trigger \
+curl -X POST http://localhost:9191/trigger \
   -H "Authorization: Bearer seu-token-aqui"
 
 # Resposta de sucesso
 {"status":"collecting"}
 
 # Verificar se o serviço está no ar
-curl http://localhost:8080/health
+curl http://localhost:9191/health
 {"status":"ok"}
 ```
 
